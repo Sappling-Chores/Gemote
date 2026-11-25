@@ -188,6 +188,59 @@ I still dont know what was the problem, but it works now and that is all I want.
 **Total time spent: 8.1 hours**
 
 
+# November 25: Calibration
+
+And again, after my usual one month of disappearance, I appear before you guys to give the update on the project. 
+
+Before I started working on the firmware, I needed to have a basic understanding of how IMU actually works. And I found this really cool playlist on youtube which I really advise anyone who starts to work on an IMU to watch —
+
+https://youtube.com/playlist?list=PLGs0VKk2DiYwEo-k0mjIkWXlkrJWAU4L9&si=Zked7d6ZhOzNWwoj
+
+While watching videos, I learnt that there is a thing called calibration which is necessary in almost all engineering work which includes sensors and instruments. I would try to explain calibration as "It is the process of comparing an instrument’s readings (with their uncertainty) against a known reference (a standard) to find how its output relates to the true value, and then correcting for or documenting the difference".
+
+So I planned to learn the method of calibration for my sensor and in doing so I decided to write about it which I will be posting on my website: https://blog.ayysappling.com
+
+Initially, I used a per axis method to calibrate the value of each axis(x, y and z) and I used this equation t
+
+<div align="center">
+
+## $R = st+ b$
+
+</div>
+
+$R$(Raw value): Raw value from sensor  
+$s$(Scale): Scale at which the value deflects. If you compare the above equation with **y = mx+c** then m would be the scale/slope at which y deflects  
+$t$(True value): It is the calibrated value that we put the use.  
+$b$(Bias): It is the zero error in the sensor.  
+
+As you can see, we have three unknown in the equation $s$ and $b$ to find $t$, so logically we need two different equations. Therefore, I used two reference value of $t$ - 1 and -1 and I got:
+
+<div align="center">
+
+## $b = \frac{raw_{\text{up}} - raw_{\text{down}}}{2}$
+
+## $s = \frac{raw_{\text{up}} + raw_{\text{down}}}{2}$
+
+</div>
+
+Then I learnt that there is a better way to calibrate the values of accelerometer than applying per axis method to each axis. I had to use a 3x3 matrix M in a way that the three columns represents orientation w.r.t x_axis, y_axis and z_axis when there true values were 1 and -1 and rows reflects $s$ in form of **[x, y, z]** axes at those orientation. Something like this:
+
+![alt text](./JOURNAL_ASSETS/journal6_image1.png)
+
+and the equation looks like this: 
+
+<div align="center">
+
+## $R = Mt+ b$
+## $t = (raw - b)M^{\text{-1}}$
+
+</div>
+
+Bias is a 1x3 matrix whose element is placed as **[bias_x[0], bias_y[1], bias_z[2]]**, where bias_x, bias_y and bias_z is the same bias as in per axis method for axis x, y and z respectively. 
+
+**Total time spent: 8 hours**
+
+
 
 
 
