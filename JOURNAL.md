@@ -185,7 +185,7 @@ Components used above:
 Then, I went on coding and spend more than 3 hours figuring out why my serial monitor wasnt working 😭😭. 
 I still dont know what was the problem, but it works now and that is all I want. Then I wrote a python script to control the clicks using flex sensor which was **pretty fucking cool!!!!!!!**.
 
-**Total time spent: 8.1 hours**
+**Total time spent: 4.8 hours**
 
 
 # November 25: Calibration
@@ -238,7 +238,9 @@ and the equation looks like this:
 
 Bias is a 1x3 matrix whose element is placed as **[bias_x[0], bias_y[1], bias_z[2]]**, where bias_x, bias_y and bias_z is the same bias as in per axis method for axis x, y and z respectively. 
 
-**Total time spent: 8 hours**
+**Total time spent: 6.5 hours**
+
+
 
 
 
