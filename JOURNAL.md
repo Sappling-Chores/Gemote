@@ -240,19 +240,55 @@ Bias is a 1x3 matrix whose element is placed as **[bias_x[0], bias_y[1], bias_z[
 
 **Total time spent: 6.5 hours**
 
+# November 27: Started working on enclosure. 
 
+After all sweat I spent on code and firmware, I wanted to clear my head with something different, and what could be more different and frustrating than working on the enclosure.  
+Yeah, it was finally the time that I started working on the aesthetic of my project. To be honest I was avoiding this part for quite a while, at some point I even convinced myself - "yo, fuck the enclosure, it aint even necessary". But, y'all know, that isn't true, in fact, it is basic if you want your project to look good.
 
+First, I needed to find some designs so I went on a 'gadget hunt' on pinterest. I scrolled and scrolled and scrolled some more
+and I found some really cool designs. Then came the hard part, decide what to take from which design and after a few more hours of absolutely frying my brain and pooping all over my notebook with my shitty drawings, I finally came up with something which remotely looked like a design. 
 
+<img src="./JOURNAL_ASSETS/journal7_image1.jpeg" alt="Alt text" width="300">
+<img src="./JOURNAL_ASSETS/journal7_image2.jpeg" alt="Alt text" width="300">
 
+Then I looked up the measurements of SEEED XIAO nRF52840 Sense Plus, write it down; again, took some measurements and then started the project in fusion 360. 
 
+Drew the sketch:
 
+<img src="./JOURNAL_ASSETS/journal7_image3.png" alt="Alt text" width="500">
 
+Extruded it to the height of 15 cm:
 
+<img src="./JOURNAL_ASSETS/journal7_image4.png" alt="Alt text" width="500">
 
+After adding few chamfers , I had choose between two designs:
 
+<img src="./JOURNAL_ASSETS/journal7_image5.png" alt="Alt text">
+<img src="./JOURNAL_ASSETS/journal7_image6.png" alt="Alt text">
 
+I went with the left one, while I planned the right one for the version 2(may be), then I shelled the case and added the section wall for mcu board:
 
+<img src="./JOURNAL_ASSETS/journal7_image7.png" alt="Alt text">
+<img src="./JOURNAL_ASSETS/journal7_image8.png" alt="Alt text">
 
+I made the part of the back lower for the wires to pass through, and then I made a cutout for usb usb port and split the body into top and bottom:
+
+<img src="./JOURNAL_ASSETS/journal7_image9.png" alt="Alt text">
+
+Then, I started working on the joint mechanism, first, I used claude to research on screw sizing, their mount method and screw boss positions and structure and I learn quite a lot. Eventually I decided to go with heat set insert method as those are cleanest and most durable and I chose M2 screws as my casing is small and I didn't don't have much space left. 
+
+This is a structure and its measurement:
+
+<img src="./JOURNAL_ASSETS/journal7_image10.png" alt="Alt text">
+
+Then,
+
+<img src="./JOURNAL_ASSETS/journal7_image11.png" alt="Alt text">
+<img src="./JOURNAL_ASSETS/journal7_image12.png" alt="Alt text">
+
+And, added the screw post on the top as well. 
+
+**Total time spent: 6.2 hours**
 
 
 
