@@ -232,9 +232,34 @@ and the equation looks like this:
 <div align="center">
 
 ## $R = Mt+ b$
-## $t = (raw - b)M^{\text{-1}}$
+## $t = M^{\text{-1}}.(raw - b)$
 
 </div>
+
+Initially, when I was calculating the $t$, instead of the formula above, I used this formula $t = (raw-b)M^{\text(-1)}$, but soon after putting it in a python script I realized that "its crap", I wasn't getting the value I expected. My reasoning behind using that formula was — since, $raw - b$ was a 1x3 matrix and $M^{\text{-1}}$ a 3x3, there is only one way their multiplication is defined, which is: $(raw - b)_{\text{1x3}}.M_{\text{3x3}}^{\text{-1}}$ . And I was not totally wrong, so, to keep the multiplication of two matrices defined and to use the correct formula, I took the transpose of $(raw-b)$ then used it in 
+$t = M^{\text{-1}}.(raw - b)$.
+
+For comparison, look at these outputs, when True value of three axes is: [x, y, z] = [0, 0, 1] -
+
+$t = (raw - b).M^{\text{-1}}$:  
+
+```
+0.019,-0.064,0.999
+0.018,-0.066,0.997
+0.016,-0.067,1.0
+0.018,-0.068,1.0
+0.019,-0.067,0.998
+```
+$t = M^{\text{-1}}.(raw - b)$:
+
+```
+0.0,-0.003,1.002
+-0.001,-0.005,1.0
+-0.003,-0.006,1.003
+-0.001,-0.006,1.003
+0.0,-0.006,1.001
+```
+
 
 Bias is a 1x3 matrix whose element is placed as **[bias_x[0], bias_y[1], bias_z[2]]**, where bias_x, bias_y and bias_z is the same bias as in per axis method for axis x, y and z respectively. 
 
