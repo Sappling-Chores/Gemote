@@ -22,7 +22,7 @@ I decided to put the remote in gloves to get that expensive RC car vibe.
 
 ![alt text](JOURNAL_ASSETS/journal1_image1.png)
 
-I have always wanted to get one of these!!!!!!!!! Never thought I would get to build it!!
+I have always wanted to get one of these!!! Never thought I would get to build it!!
 
 
 Anyway, this project is a basic version of the remote I am going to be using in my RC car. Essentially its the combination of my design and his idea. The glove would monitor the hand gesture of the user and control the pointers and clicks on the monitor. 
@@ -31,7 +31,7 @@ Anyway, this project is a basic version of the remote I am going to be using in 
 
 # September 21: BOM and Workflow
 
-I thought and thought then I used AI(i.e. Claude) to think and I thought more and so far I have come up with these features for my 'Gemote'.
+I thought and thought and I thought more and so far I have come up with these features for my 'Gemote'.
 
 
 * MPU-6050 — for monitoring rotational vector which would also be useful if I wanted to use this feature in my RC car remote.
@@ -161,16 +161,16 @@ Now time for coding!! — **I guess**. Also, I hope I dont come back to schemati
 # October 28: Coding day
 
 Last week I thought I should start working on the code part for my project and I did some research on the workflow.  
-And learnt that there are two ways that I could use my sensors as mouse input — 
+And learnt that there are two ways that I could control mouse pointer using my sensor — 
 
 * We code the firmware directly without needing external software on the device, which is how most mouse / keyboard works. 
 * We use an external software / python script to work alongside the hardware / sensor data for the operation on the device(i.e. mouse input).
 
-And I decided that I would go for the latter for development as it would be easier to debug logic part in python and I woudlnt have to worry much about memory and shit. And once I have everything working to my satisfaction, I would try put everything on the hardware. 
+And I decided that I would go for the latter for development as it would be easier to debug logic part in python and I woudlnt have to worry much about memory and stuff. And once I have everything working to my satisfaction, I would try put everything(i.e. firmware) on the hardware. 
 
 I sat down and opened the GEMOTE folder in Vscode but, I didnt know what to do as I had never worked with an IMU or flex sensor before. I did checked for parts on [tinkercad](https://tinkercad.com) and [wokwi](https://wokwi.com) in hopes that I would be able to code my project without having an actual hardware irl.  But, soon did I realized that the sensors in wokwi or tinkercad are unrealistically tuned for real world. 
 
-So, I used one of my 10$ hardware grant to buy a 6-axis IMU and a flex sensor and spend the rest on other components. I wanted to get a 9 axis IMU but I couldn't afford that so I got the closest IMU I could get. 
+So, I used one of my 10$ hardware grant to buy a 6-axis IMU and a flex sensor. I wanted to get a 9 axis IMU but I couldn't afford that so I got the closest IMU I could get. 
 
 Then, I wired everything up — 
 
@@ -190,9 +190,9 @@ I still dont know what was the problem, but it works now and that is all I want.
 
 # November 25: Calibration
 
-And again, after my usual one month of disappearance, I appear before you guys to give the update on the project. 
+And again, after my usual one month of disappearance, I appear before you guys to share the update on the project. 
 
-Before I started working on the firmware, I needed to have a basic understanding of how IMU actually works. And I found this really cool playlist on youtube which I really advise anyone who starts to work on an IMU to watch —
+Before I started working on the firmware, I thought, I needed to have a basic understanding of how IMU actually works. And I found this really cool playlist on youtube which I really advise anyone who starts to work on an IMU to watch —
 
 https://youtube.com/playlist?list=PLGs0VKk2DiYwEo-k0mjIkWXlkrJWAU4L9&si=Zked7d6ZhOzNWwoj
 
@@ -236,7 +236,7 @@ and the equation looks like this:
 
 </div>
 
-Initially, when I was calculating the $t$, instead of the formula above, I used this formula $t = (raw-b)M^{\text(-1)}$, but soon after putting it in a python script I realized that "its crap", I wasn't getting the value I expected. My reasoning behind using that formula was — since, $raw - b$ was a 1x3 matrix and $M^{\text{-1}}$ a 3x3, there is only one way their multiplication is defined, which is: $(raw - b)_{\text{1x3}}.M_{\text{3x3}}^{\text{-1}}$ . And I was not totally wrong, so, to keep the multiplication of two matrices defined and to use the correct formula, I took the transpose of $(raw-b)$ then used it in 
+Initially, when I was calculating the $t$, instead of the formula above, I used this formula $t = (raw-b)M^{\text(-1)}$, but soon after putting it in a python script I realized that "its crap", I wasn't getting the value I expected. My reasoning behind using that formula was — since, $raw - b$ was a 1x3 matrix and $M^{\text{-1}}$ a 3x3, there is only one way their multiplication is defined, which is: $(raw - b)_{\text{1x3}}.M_{\text{3x3}}^{\text{-1}}$ . So to achieve that, I took the transpose of $(raw-b)$ then used it in 
 $t = M^{\text{-1}}.(raw - b)$.
 
 For comparison, look at these outputs, when True value of three axes is: [x, y, z] = [0, 0, 1] -
@@ -260,23 +260,23 @@ $t = M^{\text{-1}}.(raw - b)$:
 0.0,-0.006,1.001
 ```
 
+**Calculating bias**:
 
-Bias is a 1x3 matrix whose element is placed as **[bias_x[0], bias_y[1], bias_z[2]]**, where bias_x, bias_y and bias_z is the same bias as in per axis method for axis x, y and z respectively. 
+Calculated Bias is in form of a matrix as: **[bias_x[0], bias_y[1], bias_z[2]]**, where bias_x, bias_y and bias_z is the same bias as in per axis method for axis x, y and z respectively. 
 
 **Total time spent: 6.5 hours**
 
 # November 27: Started working on enclosure. 
 
-After all sweat I spent on code and firmware, I wanted to clear my head with something different, and what could be more different and frustrating than working on the enclosure.  
-Yeah, it was finally the time that I started working on the aesthetic of my project. To be honest I was avoiding this part for quite a while, at some point I even convinced myself - "yo, fuck the enclosure, it aint even necessary". But, y'all know, that isn't true, in fact, it is basic if you want your project to look good.
+It was finally the time that I started working on the aesthetic of my project. To be honest I was avoiding this part for quite a while, at some point I even convinced myself - "yo, fuck the enclosure, it aint even necessary". But, it is necessary if you want your project to look good.
 
-First, I needed to find some designs so I went on a 'gadget hunt' on pinterest. I scrolled and scrolled and scrolled some more
-and I found some really cool designs. Then came the hard part, decide what to take from which design and after a few more hours of absolutely frying my brain and pooping all over my notebook with my shitty drawings, I finally came up with something which remotely looked like a design. 
+First, I needed to find some designs so I went on a 'gadget hunt' on pinterest. I scrolled and scrolled and scrolled more
+and I found some really cool designs. Then came the hard part, decide what to take from which design, and, after a few more hours of absolutely frying my brain and pooping all over my notebook with my shitty drawings, I finally came up with something which remotely looked like a design. 
 
 <img src="./JOURNAL_ASSETS/journal7_image1.jpeg" alt="Alt text" width="300">
 <img src="./JOURNAL_ASSETS/journal7_image2.jpeg" alt="Alt text" width="300">
 
-Then I looked up the measurements of SEEED XIAO nRF52840 Sense Plus, write it down; again, took some measurements and then started the project in fusion 360. 
+Then I looked up the measurements of **SEEED XIAO nRF52840 Sense Plus**, wrote it down; again, took some measurements and then started the project in fusion 360. 
 
 Drew the sketch:
 
@@ -286,12 +286,12 @@ Extruded it to the height of 15 cm:
 
 <img src="./JOURNAL_ASSETS/journal7_image4.png" alt="Alt text" width="500">
 
-After adding few chamfers , I had choose between two designs:
+After adding few chamfers , I came up with two model:
 
 <img src="./JOURNAL_ASSETS/journal7_image5.png" alt="Alt text">
 <img src="./JOURNAL_ASSETS/journal7_image6.png" alt="Alt text">
 
-I went with the left one, while I planned the right one for the version 2(may be), then I shelled the case and added the section wall for mcu board:
+I went with the first one, then I shelled the case and added the section wall for mcu board:
 
 <img src="./JOURNAL_ASSETS/journal7_image7.png" alt="Alt text">
 <img src="./JOURNAL_ASSETS/journal7_image8.png" alt="Alt text">
@@ -300,7 +300,7 @@ I made the part of the back lower for the wires to pass through, and then I made
 
 <img src="./JOURNAL_ASSETS/journal7_image9.png" alt="Alt text">
 
-Then, I started working on the joint mechanism, first, I used claude to research on screw sizing, their mount method and screw boss positions and structure and I learn quite a lot. Eventually I decided to go with heat set insert method as those are cleanest and most durable and I chose M2 screws as my casing is small and I didn't don't have much space left. 
+Then, I started working on the joint mechanism, first, I used claude to research on screw sizing, their mount method and screw boss positions and structure. Eventually I decided to go with heat set insert method as those are cleanest and most durable and I chose M2 screws for my casing is small and I don't have much space left. 
 
 This is a structure and its measurement:
 
@@ -311,9 +311,53 @@ Then,
 <img src="./JOURNAL_ASSETS/journal7_image11.png" alt="Alt text">
 <img src="./JOURNAL_ASSETS/journal7_image12.png" alt="Alt text">
 
-And, added the screw post on the top as well. 
+And repeated the process with top part. 
 
 **Total time spent: 6.2 hours**
 
 
+# December 6: Final look (design)
 
+After I was done with the interior and almost 95 percent of structural part, I went on and added details some for aesthetic and some for efficiency. 
+
+As SEEED XIAO nRF52840 Sense Plus don't have mounting holes, I had to find another way to secure my board in its place. So, I decided to add a physical restrain above it, something like this:
+
+<img src="./JOURNAL_ASSETS/journal8_image1.png" alt="Alt text">
+<img src="./JOURNAL_ASSETS/journal8_image2.png" alt="Alt text">
+
+If you noticed, I have left quite a lot of space above the board and you can see why. 
+
+Then, I scrolled through pinterest for  more than 2 hours and spent about 6 hours figuring the exteriors for my case, lastly I decided to add this:
+
+<img src="./JOURNAL_ASSETS/journal8_image3.png" alt="Alt text">
+
+<img src="./JOURNAL_ASSETS/journal8_image4.png" alt="Alt text">
+
+<img src="./JOURNAL_ASSETS/journal8_image5.png" alt="Alt text">
+
+
+Then, I added a cutout for wires to passthrough, and after adding few more details, it was ready for renders. 
+
+<img src="./JOURNAL_ASSETS/journal8_image6.png" alt="Alt text">
+
+
+**Renders**:
+
+<img src="./renders/R_1.png" alt="Alt text">
+
+<img src="./renders/R_2.png" alt="Alt text">
+
+<img src="./renders/R_3.png" alt="Alt text">
+
+<img src="./renders/R_5.png" alt="Alt text">
+
+
+
+Overall, I was quite happy with the result.
+
+Banner:
+
+<img src="./renders/B_2.png" alt="Alt text">
+
+
+**Time spent: 4.2 hours**
