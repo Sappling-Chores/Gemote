@@ -357,7 +357,7 @@ Overall, I was quite happy with the result.
 
 Banner:
 
-<img src="./renders/B_2.png" alt="Alt text">
+<img src="./JOURNAL_ASSETS//B_2.png" alt="Alt text">
 
 
 **Time spent: 4.2 hours**
