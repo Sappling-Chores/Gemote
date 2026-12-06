@@ -2,16 +2,11 @@
 
 # Gemote
 
-<img src="./renders/B_2.png" alt="Alt text">
+<img src="./Renders/B_2.png" alt="Alt text">
 
 </div>
 
 **Gemote** is a hand gesture controlled mouse with an IMU inbuilt in its Micro controller. It uses 5 flex sensors for 5 fingers to control clicks, scroll and volume increase / decrease. It can also be used as macros by editing its firmware. It uses a vibration motor and leds for feedbacks for users. 
-
-
-
-Bom
- · MD
 
 
 # BOM
@@ -39,11 +34,11 @@ I will post 100 percent firmware in about 15 days or so.
 
 ## Renders:
 
-<img src="./renders/R_2.png" alt="Alt text">
+<img src="./Renders/R_2.png" alt="Alt text">
 
-<img src="./renders/R_3.png" alt="Alt text">
+<img src="./Renders/R_3.png" alt="Alt text">
 
-<img src="./renders/R_5.png" alt="Alt text">
+<img src="./Renders/R_5.png" alt="Alt text">
 
 ## LICENSE
 
