@@ -343,13 +343,13 @@ Then, I added a cutout for wires to passthrough, and after adding few more detai
 
 **Renders**:
 
-<img src="./renders/R_1.png" alt="Alt text">
+<img src="./JOURNAL_ASSETS/R_1.png" alt="Alt text">
 
-<img src="./renders/R_2.png" alt="Alt text">
+<img src="./JOURNAL_ASSETS/R_2.png" alt="Alt text">
 
-<img src="./renders/R_3.png" alt="Alt text">
+<img src="./JOURNAL_ASSETS/R_3.png" alt="Alt text">
 
-<img src="./renders/R_5.png" alt="Alt text">
+<img src="./JOURNAL_ASSETS/R_5.png" alt="Alt text">
 
 
 
